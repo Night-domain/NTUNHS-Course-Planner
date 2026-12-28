@@ -1,0 +1,9 @@
+Options -Indexes
+<IfModule mod_rewrite.c>
+ RewriteEngine On
+ RewriteRule ^(app|database|scripts|docs|tests|\.github)(/|$) - [F,L,NC]
+ RewriteRule ^(\.env|\.git|Dockerfile|README\.md|\.gitignore|\.dockerignore)(/|$) - [F,L,NC]
+</IfModule>
+<FilesMatch "^(\.env|\.env\.example|.*\.sql|.*\.log)$">
+ Require all denied
+</FilesMatch>

@@ -1,0 +1,17 @@
+name: PHP Check
+on:
+  push:
+  pull_request:
+jobs:
+  php-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql
+      - name: Lint all PHP files
+        run: find app public scripts tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Run core logic tests
+        run: php tests/domain_test.php && php tests/search_filter_test.php
